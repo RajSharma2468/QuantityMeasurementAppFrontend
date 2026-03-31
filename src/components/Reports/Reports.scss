@@ -1,0 +1,14 @@
+@import '../../styles/variables';
+
+.reports-container { padding: $spacing-xl; }
+.reports-title { margin-bottom: $spacing-2xl; font-weight: 600; }
+.chart-card, .stats-card { margin-bottom: $spacing-xl; border-radius: $radius-lg; }
+.bar-chart { display: flex; flex-direction: column; gap: $spacing-md; }
+.bar-item { display: flex; align-items: center; gap: $spacing-md; flex-wrap: wrap; }
+.bar-label { width: 100px; text-transform: capitalize; font-weight: 500; }
+.bar-wrapper { flex: 1; background: $border-color; border-radius: $radius-md; overflow: hidden; }
+.bar { background: linear-gradient(90deg, $primary-color, $secondary-color); color: white; padding: $spacing-xs $spacing-sm; border-radius: $radius-md; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.bar.weight { background: linear-gradient(90deg, #c53030, #e53e3e); }
+.bar.length { background: linear-gradient(90deg, #276749, #2f855a); }
+.bar.volume { background: linear-gradient(90deg, #2c5282, #3182ce); }
+.reports-empty { text-align: center; padding: $spacing-2xl; background: white; border-radius: $radius-lg; margin: $spacing-xl; }

@@ -1,0 +1,19 @@
+@import '../../styles/variables';
+
+.layout { display: flex; min-height: 100vh; }
+.app-bar { z-index: 1200; background: linear-gradient(135deg, $primary-color, $secondary-color) !important; }
+.menu-button { margin-right: $spacing-md !important; display: inline-flex; }
+.logo { flex-grow: 1; font-weight: 700; }
+.spacer { flex: 1; }
+.avatar { width: 32px; height: 32px; background: rgba(255,255,255,0.2) !important; color: white !important; }
+
+// FIX: Define drawer-width variable
+$drawer-width: 260px;
+
+.drawer-paper { width: $drawer-width; background: white; }
+.drawer-container { height: 100%; display: flex; flex-direction: column; }
+.drawer-header { padding: $spacing-xl $spacing-lg; background: linear-gradient(135deg, $primary-color, $secondary-color); color: white; display: flex; justify-content: space-between; align-items: center; }
+.drawer-item { margin: $spacing-xs $spacing-md; border-radius: $radius-md; cursor: pointer; }
+.drawer-item.active { background: linear-gradient(135deg, $primary-color, $secondary-color); color: white; }
+.drawer-item.active .active-icon { color: white; }
+.main-content { flex-grow: 1; background: $light-color; min-height: 100vh; width: 100%; }

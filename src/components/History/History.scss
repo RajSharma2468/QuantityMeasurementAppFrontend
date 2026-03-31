@@ -1,0 +1,10 @@
+@import '../../styles/variables';
+
+.history-container { padding: $spacing-xl; }
+.history-title { margin-bottom: $spacing-2xl; font-weight: 600; }
+.history-table { overflow-x: auto; border-radius: $radius-lg; }
+.type-chip { font-weight: 600; text-transform: uppercase; }
+.type-chip.weight { background: #fed7d7; color: #c53030; }
+.type-chip.length { background: #c6f6d5; color: #276749; }
+.type-chip.volume { background: #bee3f8; color: #2c5282; }
+.history-empty { text-align: center; padding: $spacing-2xl; background: white; border-radius: $radius-lg; margin: $spacing-xl; }

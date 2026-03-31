@@ -1,0 +1,14 @@
+@import '../../styles/variables';
+
+.dashboard-container { padding: $spacing-xl; }
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: $spacing-2xl; flex-wrap: wrap; gap: $spacing-md; }
+.add-button { background: linear-gradient(135deg, $primary-color, $secondary-color) !important; }
+.stat-card { background: linear-gradient(135deg, $primary-color, $secondary-color); color: white; text-align: center; transition: transform 0.2s; }
+.stat-card:hover { transform: translateY(-5px); }
+.stat-label { font-size: 0.875rem; text-transform: uppercase; opacity: 0.9; }
+.stat-value { font-size: 2.5rem; font-weight: 700; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: $radius-sm; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+.badge.weight { background: #fed7d7; color: #c53030; }
+.badge.length { background: #c6f6d5; color: #276749; }
+.badge.volume { background: #bee3f8; color: #2c5282; }
+.badge.temperature { background: #feebc8; color: #c05621; }
