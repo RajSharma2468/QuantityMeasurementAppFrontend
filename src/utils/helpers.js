@@ -12,6 +12,11 @@ export const formatNumber = (value, decimals = 2) => {
   return num.toFixed(decimals);
 };
 
+export const showNotification = (message, type = 'info') => {
+  console.log(`[${type.toUpperCase()}] ${message}`);
+  // You can replace this with a proper toast notification later
+};
+
 export const convertMeasurement = (value, fromUnit, toUnit, type) => {
   const numValue = parseFloat(value);
   if (isNaN(numValue)) return 0;

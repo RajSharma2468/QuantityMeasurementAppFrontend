@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { measurementService } from '../services/api';
+import { showNotification } from '../utils/helpers';
 
 export const useMeasurements = () => {
   const [measurements, setMeasurements] = useState([]);
@@ -10,16 +11,21 @@ export const useMeasurements = () => {
     setLoading(true);
     try {
       const response = await measurementService.getAll();
+      console.log('Load response:', response);
+      
+      // Handle different response formats
+      let data = [];
       if (Array.isArray(response)) {
-        setMeasurements(response);
+        data = response;
       } else if (response?.data && Array.isArray(response.data)) {
-        setMeasurements(response.data);
-      } else {
-        setMeasurements([]);
+        data = response.data;
+      } else if (response?.$values) {
+        data = response.$values;
       }
+      
+      setMeasurements(data);
     } catch (error) {
       console.error('Error loading measurements:', error);
-      setMeasurements([]);
     } finally {
       setLoading(false);
     }
@@ -32,27 +38,24 @@ export const useMeasurements = () => {
   const addMeasurement = async (data) => {
     try {
       const response = await measurementService.create(data);
-      if (response.success) {
+      console.log('Add response:', response);
+      
+      // Check if response is successful
+      if (response && response.success === true) {
         await loadMeasurements();
+        showNotification('Measurement added!', 'success');
         return true;
+      } else if (response && response.data && response.data.success) {
+        await loadMeasurements();
+        showNotification('Measurement added!', 'success');
+        return true;
+      } else {
+        showNotification(response?.message || 'Failed to add measurement', 'error');
+        return false;
       }
-      return false;
     } catch (error) {
       console.error('Add error:', error);
-      return false;
-    }
-  };
-
-  const updateMeasurement = async (id, data) => {
-    try {
-      const response = await measurementService.update(id, data);
-      if (response.success) {
-        await loadMeasurements();
-        return true;
-      }
-      return false;
-    } catch (error) {
-      console.error('Update error:', error);
+      showNotification(error.response?.data?.message || error.message, 'error');
       return false;
     }
   };
@@ -62,11 +65,12 @@ export const useMeasurements = () => {
       const response = await measurementService.delete(id);
       if (response.success) {
         await loadMeasurements();
+        showNotification('Measurement deleted!', 'success');
         return true;
       }
       return false;
     } catch (error) {
-      console.error('Delete error:', error);
+      showNotification(error.message, 'error');
       return false;
     }
   };
@@ -104,7 +108,6 @@ export const useMeasurements = () => {
     filters,
     setFilters,
     addMeasurement,
-    updateMeasurement,
     deleteMeasurement,
     getFilteredMeasurements,
     stats,
