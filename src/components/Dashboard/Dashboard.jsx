@@ -1,5 +1,6 @@
 import React from 'react';
-import { Grid, Card, CardContent, Typography, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Box, Avatar, LinearProgress } from '@mui/material';
+import { Grid, Card, CardContent, Typography, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, LinearProgress, Box, Avatar } from '@mui/material';
+
 import { Add as AddIcon, TrendingUp, Category, Speed, Assignment, Delete, Edit } from '@mui/icons-material';
 import { useMeasurements } from '../../hooks/useMeasurements';
 import { formatDate, formatNumber } from '../../utils/helpers';

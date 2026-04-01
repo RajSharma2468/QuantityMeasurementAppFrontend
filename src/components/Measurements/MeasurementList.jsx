@@ -1,6 +1,7 @@
 import React from 'react';
 import { Grid, Card, CardContent, Typography, Button, TextField, MenuItem, FormControl, InputLabel, Select, Box, IconButton, Chip } from '@mui/material';
-import { Edit, Delete, Search, Clear } from '@mui/icons-material';
+
+import { Edit, Delete } from '@mui/icons-material';
 import { useMeasurements } from '../../hooks/useMeasurements';
 import { formatDate, formatNumber } from '../../utils/helpers';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
 import { useMeasurements } from '../../hooks/useMeasurements';
-import { formatNumber } from '../../utils/helpers';
+import { formatDate } from '../../utils/helpers';
 
 const Reports = () => {
   const { stats } = useMeasurements();
